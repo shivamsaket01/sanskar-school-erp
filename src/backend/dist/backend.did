@@ -1,0 +1,458 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserRecord = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   isActive: bool;
+   name: text;
+   principalId: UserId;
+   role: Role;
+ };
+type UserProfile = 
+ record {
+   email: text;
+   name: text;
+   role: Role;
+ };
+type UserId = principal;
+type UpdateUserRequest = 
+ record {
+   email: opt text;
+   isActive: opt bool;
+   name: opt text;
+   role: opt Role;
+ };
+type UpdateTeacherRequest = 
+ record {
+   employeeId: opt text;
+   isActive: opt bool;
+   phone: opt text;
+   qualification: opt text;
+   subjects: opt vec text;
+ };
+type UpdateStudentRequest = 
+ record {
+   address: opt text;
+   classId: opt ClassId;
+   dateOfBirth: opt text;
+   isActive: opt bool;
+   phone: opt text;
+   rollNumber: opt text;
+   sectionId: opt SectionId;
+ };
+type UpdateSectionRequest = 
+ record {
+   capacity: opt nat;
+   name: opt text;
+ };
+type UpdateNoticeRequest = 
+ record {
+   content: opt text;
+   isActive: opt bool;
+   recipientType: opt RecipientType;
+   targetClassId: opt ClassId;
+   targetSectionId: opt SectionId;
+   title: opt text;
+ };
+type UpdateFeeStructureRequest = 
+ record {
+   amount: opt float64;
+   description: opt text;
+   dueDate: opt text;
+ };
+type UpdateExamRequest = 
+ record {
+   examDate: opt text;
+   name: opt text;
+   subject: opt text;
+   totalMarks: opt nat;
+ };
+type UpdateClassRequest = 
+ record {
+   description: opt text;
+   name: opt text;
+ };
+type Timestamp = int;
+type TeacherId = nat;
+type Teacher = 
+ record {
+   assignedClasses: vec ClassId;
+   employeeId: text;
+   id: TeacherId;
+   isActive: bool;
+   joiningDate: Timestamp;
+   phone: text;
+   qualification: text;
+   subjects: vec text;
+   userId: UserId;
+ };
+type StudentListResponse = 
+ record {
+   page: nat;
+   pageSize: nat;
+   students: vec Student;
+   total: nat;
+ };
+type StudentId = nat;
+type StudentFilter = 
+ record {
+   classId: opt ClassId;
+   isActive: opt bool;
+   searchName: opt text;
+   searchRoll: opt text;
+   sectionId: opt SectionId;
+ };
+type StudentFeeStatus = 
+ record {
+   balance: float64;
+   feeStructure: FeeStructure;
+   status: PaymentStatus;
+   studentId: StudentId;
+   totalPaid: float64;
+ };
+type Student = 
+ record {
+   address: text;
+   classId: ClassId;
+   dateOfBirth: text;
+   enrollmentDate: Timestamp;
+   id: StudentId;
+   isActive: bool;
+   phone: text;
+   rollNumber: text;
+   sectionId: SectionId;
+   userId: UserId;
+ };
+type SectionId = nat;
+type Section = 
+ record {
+   capacity: nat;
+   classId: ClassId;
+   createdAt: Timestamp;
+   id: SectionId;
+   name: text;
+ };
+type Role = 
+ variant {
+   admin;
+   student;
+   teacher;
+ };
+type RecordPaymentRequest = 
+ record {
+   amountPaid: float64;
+   feeStructureId: FeeStructureId;
+   notes: text;
+   paymentMethod: PaymentMethod;
+   studentId: StudentId;
+ };
+type RecipientType = 
+ variant {
+   all;
+   specificClass;
+   specificSection;
+   studentsOnly;
+   teachersOnly;
+ };
+type PaymentStatus = 
+ variant {
+   paid;
+   partial;
+   pending;
+ };
+type PaymentMethod = 
+ variant {
+   cash;
+   check;
+   online;
+ };
+type PaginationParams = 
+ record {
+   page: nat;
+   pageSize: nat;
+ };
+type NoticeId = nat;
+type Notice = 
+ record {
+   content: text;
+   id: NoticeId;
+   isActive: bool;
+   postedBy: UserId;
+   publishDate: Timestamp;
+   recipientType: RecipientType;
+   targetClassId: opt ClassId;
+   targetSectionId: opt SectionId;
+   title: text;
+ };
+type MonthlyFeeTrend = 
+ record {
+   collected: float64;
+   month: text;
+ };
+type MarkAttendanceRequest = 
+ record {
+   classId: ClassId;
+   date: text;
+   sectionId: SectionId;
+   status: AttendanceStatus;
+   studentId: StudentId;
+ };
+type FeeSummary = 
+ record {
+   paidCount: nat;
+   pendingCount: nat;
+   totalFeesCollected: float64;
+   totalFeesDue: float64;
+   totalPending: float64;
+ };
+type FeeStructureId = nat;
+type FeeStructure = 
+ record {
+   academicYear: text;
+   amount: float64;
+   classId: ClassId;
+   description: text;
+   dueDate: text;
+   id: FeeStructureId;
+ };
+type FeePaymentId = nat;
+type FeePayment = 
+ record {
+   amountPaid: float64;
+   feeStructureId: FeeStructureId;
+   id: FeePaymentId;
+   notes: text;
+   paymentDate: Timestamp;
+   paymentMethod: PaymentMethod;
+   recordedBy: UserId;
+   status: PaymentStatus;
+   studentId: StudentId;
+ };
+type ExamResultId = nat;
+type ExamResult = 
+ record {
+   createdAt: Timestamp;
+   enteredBy: TeacherId;
+   examId: ExamId;
+   grade: text;
+   id: ExamResultId;
+   marksObtained: float64;
+   percentage: float64;
+   remarks: text;
+   studentId: StudentId;
+ };
+type ExamId = nat;
+type Exam = 
+ record {
+   classId: ClassId;
+   createdAt: Timestamp;
+   createdBy: UserId;
+   examDate: text;
+   id: ExamId;
+   name: text;
+   subject: text;
+   totalMarks: nat;
+ };
+type EnterMarksRequest = 
+ record {
+   examId: ExamId;
+   marksObtained: float64;
+   remarks: text;
+   studentId: StudentId;
+ };
+type DashboardStats = 
+ record {
+   attendanceByClass: vec AttendanceByClass;
+   attendancePercentage: float64;
+   monthlyFeeTrend: vec MonthlyFeeTrend;
+   totalFeesCollected: float64;
+   totalStudents: nat;
+   totalTeachers: nat;
+ };
+type CreateUserRequest = 
+ record {
+   email: text;
+   name: text;
+   principalId: UserId;
+   role: Role;
+ };
+type CreateTeacherRequest = 
+ record {
+   employeeId: text;
+   phone: text;
+   qualification: text;
+   subjects: vec text;
+   userId: UserId;
+ };
+type CreateStudentRequest = 
+ record {
+   address: text;
+   classId: ClassId;
+   dateOfBirth: text;
+   phone: text;
+   rollNumber: text;
+   sectionId: SectionId;
+   userId: UserId;
+ };
+type CreateSectionRequest = 
+ record {
+   capacity: nat;
+   classId: ClassId;
+   name: text;
+ };
+type CreateNoticeRequest = 
+ record {
+   content: text;
+   recipientType: RecipientType;
+   targetClassId: opt ClassId;
+   targetSectionId: opt SectionId;
+   title: text;
+ };
+type CreateFeeStructureRequest = 
+ record {
+   academicYear: text;
+   amount: float64;
+   classId: ClassId;
+   description: text;
+   dueDate: text;
+ };
+type CreateExamRequest = 
+ record {
+   classId: ClassId;
+   examDate: text;
+   name: text;
+   subject: text;
+   totalMarks: nat;
+ };
+type CreateClassRequest = 
+ record {
+   description: text;
+   name: text;
+ };
+type ClassId = nat;
+type Class = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   id: ClassId;
+   name: text;
+ };
+type AttendanceStatus = 
+ variant {
+   absent;
+   late;
+   present;
+ };
+type AttendanceReport = 
+ record {
+   absentDays: nat;
+   attendancePercentage: float64;
+   lateDays: nat;
+   presentDays: nat;
+   studentId: StudentId;
+   totalDays: nat;
+ };
+type AttendanceId = nat;
+type AttendanceByClass = 
+ record {
+   classId: nat;
+   className: text;
+   percentage: float64;
+ };
+type Attendance = 
+ record {
+   classId: ClassId;
+   createdAt: Timestamp;
+   date: text;
+   id: AttendanceId;
+   markedBy: TeacherId;
+   sectionId: SectionId;
+   status: AttendanceStatus;
+   studentId: StudentId;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  assignRole: (principalId: UserId, role: Role) -> (bool);
+  assignTeacherToClass: (teacherId: TeacherId, classId: ClassId) -> (bool);
+  assignTeacherToSubject: (teacherId: TeacherId, subject: text) -> (bool);
+  createClass: (req: CreateClassRequest) -> (Class);
+  createExam: (req: CreateExamRequest) -> (Exam);
+  createFeeStructure: (req: CreateFeeStructureRequest) -> (FeeStructure);
+  createNotice: (req: CreateNoticeRequest) -> (Notice);
+  createSection: (req: CreateSectionRequest) -> (Section);
+  createStudent: (req: CreateStudentRequest) -> (Student);
+  createTeacher: (req: CreateTeacherRequest) -> (Teacher);
+  createUser: (req: CreateUserRequest) -> (UserRecord);
+  deleteClass: (id: ClassId) -> (bool);
+  deleteExam: (id: ExamId) -> (bool);
+  deleteFeeStructure: (id: FeeStructureId) -> (bool);
+  deleteNotice: (id: NoticeId) -> (bool);
+  deleteSection: (id: SectionId) -> (bool);
+  deleteStudent: (id: StudentId) -> (bool);
+  deleteTeacher: (id: TeacherId) -> (bool);
+  deleteUser: (principalId: UserId) -> (bool);
+  enterMarks: (req: EnterMarksRequest) -> (ExamResult);
+  getAttendanceByDate: (classId: ClassId, sectionId: SectionId, date:
+   text) -> (vec Attendance) query;
+  getAttendanceReport: (studentId: StudentId, month: opt text) ->
+   (AttendanceReport) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getClass: (id: ClassId) -> (opt Class) query;
+  getDashboardStats: () -> (DashboardStats) query;
+  getFeeSummary: (academicYear: opt text) -> (FeeSummary) query;
+  getMyAttendance: (fromDate: opt text, toDate: opt text) ->
+   (vec Attendance) query;
+  getMyFeeStatus: (academicYear: opt text) -> (vec StudentFeeStatus) query;
+  getMyProfile: () -> (opt UserRecord) query;
+  getMyResults: (examId: opt ExamId) -> (vec ExamResult) query;
+  getMyStudentProfile: () -> (opt Student) query;
+  getMyTeacherProfile: () -> (opt Teacher) query;
+  getNoticesByRole: () -> (vec Notice) query;
+  getStudent: (id: StudentId) -> (opt Student) query;
+  getStudentAttendance: (studentId: StudentId, fromDate: opt text, toDate:
+   opt text) -> (vec Attendance) query;
+  getStudentFeeStatus: (studentId: StudentId, academicYear: opt text) ->
+   (vec StudentFeeStatus) query;
+  getStudentResults: (studentId: StudentId, examId: opt ExamId) ->
+   (vec ExamResult) query;
+  getTeacher: (id: TeacherId) -> (opt Teacher) query;
+  getUnreadCount: () -> (nat) query;
+  getUser: (principalId: UserId) -> (opt UserRecord) query;
+  getUserProfile: (user: UserId) -> (opt UserProfile) query;
+  getUserRole: () -> (Role) query;
+  isCallerAdmin: () -> (bool) query;
+  listClasses: () -> (vec Class) query;
+  listExamResults: (examId: ExamId) -> (vec ExamResult) query;
+  listExams: (classId: opt ClassId) -> (vec Exam) query;
+  listFeeStructures: (classId: opt ClassId) -> (vec FeeStructure) query;
+  listNotices: (isActive: opt bool) -> (vec Notice) query;
+  listPayments: (studentId: opt StudentId, feeStructureId:
+   opt FeeStructureId) -> (vec FeePayment) query;
+  listSections: (classId: opt ClassId) -> (vec Section) query;
+  listStudents: (filter: StudentFilter, pagination: PaginationParams) ->
+   (StudentListResponse) query;
+  listTeachers: () -> (vec Teacher) query;
+  listUsers: () -> (vec UserRecord) query;
+  markAttendance: (req: MarkAttendanceRequest) -> (Attendance);
+  markNoticeRead: (noticeId: NoticeId) -> ();
+  recordPayment: (req: RecordPaymentRequest) -> (FeePayment);
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  saveMyProfile: (name: text, email: text) -> (UserRecord);
+  updateClass: (id: ClassId, req: UpdateClassRequest) -> (opt Class);
+  updateExam: (id: ExamId, req: UpdateExamRequest) -> (opt Exam);
+  updateFeeStructure: (id: FeeStructureId, req: UpdateFeeStructureRequest) ->
+   (opt FeeStructure);
+  updateNotice: (id: NoticeId, req: UpdateNoticeRequest) -> (opt Notice);
+  updateSection: (id: SectionId, req: UpdateSectionRequest) -> (opt Section);
+  updateStudent: (id: StudentId, req: UpdateStudentRequest) -> (opt Student);
+  updateTeacher: (id: TeacherId, req: UpdateTeacherRequest) -> (opt Teacher);
+  updateUser: (principalId: UserId, req: UpdateUserRequest) ->
+   (opt UserRecord);
+}

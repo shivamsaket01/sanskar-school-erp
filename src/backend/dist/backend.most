@@ -1,0 +1,253 @@
+// Version: 1.0.0
+type AttendanceId__1047620299 = AttendanceId__91187254;
+type AttendanceId__91187254 = Nat;
+type AttendanceStatus__1021638340 = {#absent; #late; #present};
+type Attendance__753881897 =
+  {
+    classId : ClassId__339360970;
+    createdAt : Timestamp__591943523;
+    date : Text;
+    id : AttendanceId__1047620299;
+    markedBy : TeacherId__584885075;
+    sectionId : SectionId__685209844;
+    status : AttendanceStatus__1021638340;
+    studentId : StudentId__888719682
+  };
+type ClassId__1036872237 = ClassId__805055241;
+type ClassId__339360970 = ClassId__805055241;
+type ClassId__607516979 = ClassId__805055241;
+type ClassId__666564157 = ClassId__805055241;
+type ClassId__691876597 = ClassId__805055241;
+type ClassId__757948242 = ClassId__805055241;
+type ClassId__805055241 = Nat;
+type ClassId__805214767 = ClassId__805055241;
+type Class__199118982 =
+  {
+    createdAt : Timestamp__101219655;
+    description : Text;
+    id : ClassId__691876597;
+    name : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExamId__1032019441 = ExamId__379139927;
+type ExamId__379139927 = Nat;
+type ExamResultId__205823816 = Nat;
+type ExamResultId__894462259 = ExamResultId__205823816;
+type ExamResult__553030173 =
+  {
+    createdAt : Timestamp__1030757663;
+    enteredBy : TeacherId__615175104;
+    examId : ExamId__1032019441;
+    grade : Text;
+    id : ExamResultId__894462259;
+    marksObtained : Float;
+    percentage : Float;
+    remarks : Text;
+    studentId : StudentId__514518814
+  };
+type Exam__947290883 =
+  {
+    classId : ClassId__805214767;
+    createdAt : Timestamp__1030757663;
+    createdBy : UserId__647480681;
+    examDate : Text;
+    id : ExamId__1032019441;
+    name : Text;
+    subject : Text;
+    totalMarks : Nat
+  };
+type FeePaymentId__36582327 = FeePaymentId__858439402;
+type FeePaymentId__858439402 = Nat;
+type FeePayment__252991136 =
+  {
+    amountPaid : Float;
+    feeStructureId : FeeStructureId__413090819;
+    id : FeePaymentId__36582327;
+    notes : Text;
+    paymentDate : Timestamp__485093321;
+    paymentMethod : PaymentMethod__554248341;
+    recordedBy : UserId__177066526;
+    status : PaymentStatus__288589824;
+    studentId : StudentId__692306224
+  };
+type FeeStructureId__413090819 = FeeStructureId__947360498;
+type FeeStructureId__947360498 = Nat;
+type FeeStructure__229908784 =
+  {
+    academicYear : Text;
+    amount : Float;
+    classId : ClassId__666564157;
+    description : Text;
+    dueDate : Text;
+    id : FeeStructureId__413090819
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type NoticeId__539436524 = Nat;
+type NoticeId__854524751 = NoticeId__539436524;
+type NoticeRead__239741204 =
+  {
+    id : Nat;
+    noticeId : NoticeId__854524751;
+    readAt : Timestamp__140574522;
+    studentId : StudentId__277452727
+  };
+type Notice__313028600 =
+  {
+    content : Text;
+    id : NoticeId__854524751;
+    isActive : Bool;
+    postedBy : UserId__448334656;
+    publishDate : Timestamp__140574522;
+    recipientType : RecipientType__1033454241;
+    targetClassId : ?ClassId__607516979;
+    targetSectionId : ?SectionId__790944538;
+    title : Text
+  };
+type PaymentMethod__554248341 = {#cash; #check; #online};
+type PaymentStatus__288589824 = {#paid; #partial; #pending};
+type RecipientType__1033454241 =
+  {#all; #specificClass; #specificSection; #studentsOnly; #teachersOnly};
+type Role__300349085 = {#admin; #student; #teacher};
+type SectionId__352256964 = Nat;
+type SectionId__580255243 = SectionId__352256964;
+type SectionId__685209844 = SectionId__352256964;
+type SectionId__688281846 = SectionId__352256964;
+type SectionId__790944538 = SectionId__352256964;
+type Section__426274317 =
+  {
+    capacity : Nat;
+    classId : ClassId__691876597;
+    createdAt : Timestamp__101219655;
+    id : SectionId__580255243;
+    name : Text
+  };
+type StudentId__277452727 = StudentId__585118929;
+type StudentId__381756952 = StudentId__585118929;
+type StudentId__514518814 = StudentId__585118929;
+type StudentId__585118929 = Nat;
+type StudentId__692306224 = StudentId__585118929;
+type StudentId__888719682 = StudentId__585118929;
+type Student__26715999 =
+  {
+    address : Text;
+    classId : ClassId__1036872237;
+    dateOfBirth : Text;
+    enrollmentDate : Timestamp__843771953;
+    id : StudentId__381756952;
+    isActive : Bool;
+    phone : Text;
+    rollNumber : Text;
+    sectionId : SectionId__688281846;
+    userId : UserId__770610317
+  };
+type TeacherId__1036338614 = TeacherId__977536047;
+type TeacherId__584885075 = TeacherId__977536047;
+type TeacherId__615175104 = TeacherId__977536047;
+type TeacherId__977536047 = Nat;
+type Teacher__896081680 =
+  {
+    assignedClasses : [ClassId__757948242];
+    employeeId : Text;
+    id : TeacherId__1036338614;
+    isActive : Bool;
+    joiningDate : Timestamp__163850649;
+    phone : Text;
+    qualification : Text;
+    subjects : [Text];
+    userId : UserId__307668144
+  };
+type Timestamp__101219655 = Timestamp__301639476;
+type Timestamp__1030757663 = Timestamp__301639476;
+type Timestamp__140574522 = Timestamp__301639476;
+type Timestamp__163850649 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type Timestamp__485093321 = Timestamp__301639476;
+type Timestamp__591943523 = Timestamp__301639476;
+type Timestamp__843771953 = Timestamp__301639476;
+type UserId__158757552 = Principal;
+type UserId__177066526 = UserId__158757552;
+type UserId__307668144 = UserId__158757552;
+type UserId__448334656 = UserId__158757552;
+type UserId__647480681 = UserId__158757552;
+type UserId__770610317 = UserId__158757552;
+type UserRecord__195968172 = UserRecord__595106690;
+type UserRecord__595106690 =
+  {
+    createdAt : Timestamp__301639476;
+    email : Text;
+    isActive : Bool;
+    name : Text;
+    principalId : UserId__158757552;
+    role : Role__300349085
+  };
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable attendanceState :
+    {
+      attendance :
+        Map__605269027<AttendanceId__91187254, Attendance__753881897>;
+      var nextId : Nat
+    };
+  stable classState :
+    {
+      classes : Map__605269027<ClassId__805055241, Class__199118982>;
+      var nextClassId : Nat;
+      var nextSectionId : Nat;
+      sections : Map__605269027<SectionId__352256964, Section__426274317>
+    };
+  stable examState :
+    {
+      exams : Map__605269027<ExamId__379139927, Exam__947290883>;
+      var nextExamId : Nat;
+      var nextResultId : Nat;
+      results :
+        Map__605269027<ExamResultId__205823816, ExamResult__553030173>
+    };
+  stable feeState :
+    {
+      feeStructures :
+        Map__605269027<FeeStructureId__947360498, FeeStructure__229908784>;
+      var nextFeeStructureId : Nat;
+      var nextPaymentId : Nat;
+      payments :
+        Map__605269027<FeePaymentId__858439402, FeePayment__252991136>
+    };
+  stable noticeState :
+    {
+      var nextNoticeId : Nat;
+      var nextReadId : Nat;
+      notices : Map__605269027<NoticeId__539436524, Notice__313028600>;
+      reads : Map__605269027<Nat, NoticeRead__239741204>
+    };
+  stable studentState :
+    {
+      var nextId : Nat;
+      students : Map__605269027<StudentId__585118929, Student__26715999>
+    };
+  stable teacherState :
+    {
+      var nextId : Nat;
+      teachers : Map__605269027<TeacherId__977536047, Teacher__896081680>
+    };
+  stable userState :
+    {
+      var nextId : Nat;
+      users : Map__605269027<UserId__158757552, UserRecord__195968172>
+    }
+};

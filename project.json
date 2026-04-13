@@ -1,0 +1,24 @@
+{
+  "overview": "Sanskar International School ERP — a complete school management system with role-based portals for administrators, teachers, and students. Covers student and teacher management, attendance tracking, exams and results, fees collection, and notices.",
+  "features": [
+    "Admin, Teacher, and Student role-based portals",
+    "Student and Teacher CRUD management with profiles",
+    "Daily attendance marking and history tracking",
+    "Exam creation, marks entry, and auto grade calculation",
+    "Fee structure definition and payment tracking",
+    "Notices and announcements by role",
+    "Admin dashboard with analytics charts",
+    "Responsive design for desktop and mobile"
+  ],
+  "category": "productivity",
+  "tags": [
+    "school",
+    "erp",
+    "education",
+    "admin",
+    "attendance",
+    "fees",
+    "exams"
+  ],
+  "last_updated": "2026-04-13T06:02:11.124Z"
+}
